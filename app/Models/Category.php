@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
  * @property int $id
+ * @property string $uuid
  * @property int $user_id
  * @property string $name
  * @property Carbon|null $created_at
@@ -32,9 +33,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * @method static Builder<static>|Category whereName($value)
  * @method static Builder<static>|Category whereUpdatedAt($value)
  * @method static Builder<static>|Category whereUserId($value)
+ * @method static Builder<static>|Category whereUuid($value)
  * @mixin \Eloquent
  */
-
 #[Fillable(['name'])]
 class Category extends Model
 {

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
 
@@ -12,7 +13,9 @@ class UpdateCategoryRequest extends FormRequest
    */
   public function authorize(): bool
   {
-    return true;
+    return $this->user()->can('manage', $this->category);
+    // return $this->category->user_id === Auth::id();
+    // return Auth::user()->can('manage', $this->category);
   }
 
   /**
@@ -22,7 +25,7 @@ class UpdateCategoryRequest extends FormRequest
    */
   public function rules(): array
   {
-    return [
+    return [  
       'name' => ['required', 'string', 'max:255']
     ];
   }

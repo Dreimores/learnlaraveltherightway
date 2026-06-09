@@ -2,18 +2,20 @@
 
 namespace App\Models;
 
+use Override;
 use App\Models\User;
 use App\Models\Category;
 use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Override;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
  * @property int $id
+ * @property string $uuid
  * @property int $user_id
  * @property int|null $category_id
  * @property string $title
@@ -38,11 +40,13 @@ use Override;
  * @method static Builder<static>|Task whereTitle($value)
  * @method static Builder<static>|Task whereUpdatedAt($value)
  * @method static Builder<static>|Task whereUserId($value)
+ * @method static Builder<static>|Task whereUuid($value)
  * @mixin \Eloquent
  */
+#[Fillable(['title','description','category_id','task_date'])]
 class Task extends Model
 {
-  use HasUuids;
+  use HasUuids, HasFactory;
 
   /**
    * Get the attributes that should be cast.

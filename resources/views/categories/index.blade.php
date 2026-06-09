@@ -4,7 +4,7 @@
       <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
         {{ __('Categories') }}
       </h2>
-      @if ($categories->isNotEmpty())
+      @if ($categories)
         <a href="{{ route('categories.create') }}"
           class="inline-flex items-center px-4 py-2 bg-gray-800 dark:bg-gray-200 border border-transparent rounded-md font-semibold text-xs text-white dark:text-gray-800 uppercase tracking-widest hover:bg-gray-700 dark:hover:bg-white focus:bg-gray-700 dark:focus:bg-white active:bg-gray-900 dark:active:bg-gray-300 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition ease-in-out duration-150">
           {{ __('New Category') }}
@@ -51,20 +51,20 @@
                   @foreach ($categories as $category)
                     <tr class="hover:bg-gray-50/50 dark:hover:bg-white/5">
                       <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">
-                        {{ $category->name }}
+                        {{ $category['name'] }}
                       </td>
                       <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
-                        {{ $category->created_at?->format('M d, Y g:i A') ?? '-' }}
+                        {{ $category['created_at'] ?? '-' }}
                       </td>
                       <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
-                        {{ $category->updated_at?->format('M d, Y g:i A') ?? '-' }}
+                        {{ $category['updated_at'] ?? '-' }}
                       </td>
                       <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                        <a href="{{ route('categories.edit', $category) }}"
+                        <a href="{{ route('categories.edit', ['category' => $category['id']]) }}"
                           class="text-indigo-600 dark:text-indigo-400 hover:text-indigo-900 dark:hover:text-indigo-300 mr-3">
                           {{ __('Edit') }}
                         </a>
-                        <form action={{ route('categories.destroy', $category) }} 
+                        <form action={{ route('categories.destroy', ['category' => $category['id']]) }} 
                           method="post" class="inline-block" 
                           onsubmit="return confirm('Are you sure you want to delete this catergory?')">
                           @csrf
@@ -81,7 +81,7 @@
               </table>
             </div>
             <div class="mt-4">
-              {{ $categories->links() }}
+              {{ $links() }}
             </div>
           @else
             <div class="text-center py-8">
