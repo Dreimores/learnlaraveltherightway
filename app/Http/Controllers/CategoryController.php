@@ -22,7 +22,8 @@ class CategoryController extends Controller
       ->paginate();
 
     return view('categories.index', [
-      'categories' => $categories
+      'categories' => $categories->toResourceCollection()->resolve(),
+      'links'      => fn() => $categories->links()
     ]);
   }
 

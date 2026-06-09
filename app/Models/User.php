@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Override;
 use App\Models\Category;
 use Illuminate\Support\Carbon;
 use Database\Factories\UserFactory;
@@ -17,10 +18,10 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\DatabaseNotificationCollection;
-use Override;
 
 /**
  * @property int $id
+ * @property string $uuid
  * @property string $name
  * @property string $email
  * @property Carbon|null $email_verified_at
@@ -34,7 +35,7 @@ use Override;
  * @property-read int|null $notifications_count
  * @property-read Collection<int, \App\Models\Task> $tasks
  * @property-read int|null $tasks_count
- * @method static UserFactory factory($count = null, $state = [])
+ * @method static \Database\Factories\UserFactory factory($count = null, $state = [])
  * @method static Builder<static>|User newModelQuery()
  * @method static Builder<static>|User newQuery()
  * @method static Builder<static>|User query()
@@ -46,6 +47,7 @@ use Override;
  * @method static Builder<static>|User wherePassword($value)
  * @method static Builder<static>|User whereRememberToken($value)
  * @method static Builder<static>|User whereUpdatedAt($value)
+ * @method static Builder<static>|User whereUuid($value)
  * @mixin \Eloquent
  */
 #[Fillable(['name', 'email', 'password'])]

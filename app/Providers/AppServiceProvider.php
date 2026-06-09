@@ -3,10 +3,14 @@
 namespace App\Providers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Database\Events\QueryExecuted;
+use Illuminate\Http\Resources\Json\JsonResource;
+use Log;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -67,5 +71,13 @@ class AppServiceProvider extends ServiceProvider
         ->numbers()
         ->symbols();
     });
+
+    // check logs
+    // DB::listen(function(QueryExecuted $query) {
+    //   Log::info($query->sql, ['bindings' => $query->bindings, 'time' => $query->time]);
+    // });
+
+    // remove data wrapping
+    // JsonResource::withoutWrapping();
   }
 }
